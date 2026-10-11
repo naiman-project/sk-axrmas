@@ -4,7 +4,7 @@
 
 // ------------ Organization Management -----------------------
 +!start : formationStatus(ok)
-   <-   makeArtifact(anb,"adaptation.artifact.AdaptiveRegulationBoard",[],AId);
+   <-   makeArtifact(skreg,"adaptation.artifact.AdaptiveRegulationBoard",[],AId);
         focus(AId);
         debug(inspector_gui(on));
         .print("load norms...");
@@ -35,14 +35,14 @@
 
 
 //connect norms to institution
-+!setup_sai: focusing(ArtSai,sk_inst_art,_,_,sk_inst,_) & focusing(NplArt,anb,_,_,_,_) <-
++!setup_sai: focusing(ArtSai,sk_inst_art,_,_,sk_inst,_) & focusing(NplArt,skreg,_,_,_,_) <-
    getSaiEngine(SE)[artifact_id(ArtSai)];
    setInstitution(SE)[artifact_id(NplArt)];
    .print("connected: ", ArtSai, NplArt);
   .
 
 +!setup_sai<-
-    .wait(focusing(ArtSai,sk_inst_art,_,_,sk_inst,_) & focusing(NplArt,anb,_,_,_,_));
+    .wait(focusing(ArtSai,sk_inst_art,_,_,sk_inst,_) & focusing(NplArt,skreg,_,_,_,_));
     !setup_sai.
 
 

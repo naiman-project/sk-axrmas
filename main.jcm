@@ -34,24 +34,24 @@ mas main {
         beliefs: artName(qw)
     }
 
-    agent sca: domain/sca.asl {
+    agent sa: domain/sa.asl {
         join: wsk
         instances: 3
     }
 
-    agent cca: domain/cca.asl {
+    agent ca: domain/cca.asl {
         focus: wsk.clock
         beliefs: simuStep(3000)
     }
 
     // Domain Regulation Management Agent
-    agent skcon: domain/skcon.asl {
+    agent sca: domain/skcon.asl {
         beliefs: bottleneckThreshold(5)
         focus: clock, sk_inst.sk_inst_art, sk, ord
     }
 
     // Process and Architecture Regulation Management Agent
-    agent rmcon: regulation/rmcon.asl {
+    agent rca: regulation/rmcon.asl {
         ag-class: log.AdaptiveNormativeLogAg("src/reg/rmregulative.npl", "src/reg/rmconstitutive.sai")
         beliefs: proc(enforce, [evaluate, execute]), arc(fcr, [ocr])
         focus: clock, sk, ord
@@ -77,17 +77,17 @@ mas main {
      organisation skrmas : skorg.xml {
          group skgroup: skgroup {
              responsible-for: s1
-             players: cca customer
-                      sca skHandler
+             players: ca customer
+                      sa skHandler
                       twa trunkWsHandler
                       wwa wheelWsHandler
                       owa optionalWsHandler
                       qwa qualityWsHandler
-                      skcon skController
+                      sca skController
          }
          group rmgroup: rmgroup {
-            players:  rmcon rmController
-                      skcon skController
+            players:  rca rmController
+                      sca skController
          }
          scheme s1: assemblySkSch
      }
