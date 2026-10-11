@@ -2,21 +2,21 @@ institution_id : sk_inst .
 
 status_functions:
 agents: regulatorDomain .
-states: required(Cap, Args), realized(Cap, Args) .
+states: required(Cap, Ag, Args), realized(Cap, Ag, Args) .
 
 constitutive_rules:
 
-1: orderQueue(N) count-as required(detect, [bottleneck]) while N > 3.
+1: orderQueue(N) count-as required(detect, sca, [bottleneck]) while N > 3.
 
-2: sk(detected(bottleneck)) count-as realized(detect, [bottleneck, nSai2]) .
+2: sk(detected(bottleneck, Ag)) count-as realized(detect, Ag, [bottleneck, nSai2]) .
 
-3: realized(detect, [bottleneck, NId]) count-as required(design, [NId]) .
+3: realized(detect, Ag, [bottleneck, NId]) count-as required(design, Ag, [NId]) .
 
-4: sk(designed(N2, Op)) count-as realized(design, [NId, N2, Op]) while required(design, [NId]) .
+4: sk(designed(N2, Ag, [Op])) count-as realized(design, Ag, [NId, N2, Op]) while required(design, Ag, [NId]) .
 
-5: realized(design, [NId, N2, Op]) count-as required(execute, [NId, N2, Op]) .
+5: realized(design, Ag,  [NId, N2, Op]) count-as required(execute, Ag, [NId, N2, Op]) .
 
-6: sk(executed(NId, [N2, Op])) count-as realized(execute, [NId, N2, Op]) while required(execute, [NId, N2, Op]).
+6: sk(executed(NId, Ag, [N2, Op])) count-as realized(execute,Ag, [NId, N2, Op]) while required(execute, Ag, [NId, N2, Op]).
 
 
 7: Ag count-as regulatorDomain while play(Ag, skController, rmgroup) .

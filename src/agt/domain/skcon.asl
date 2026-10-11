@@ -53,7 +53,7 @@
 @detect_plan
 +!realized(detect, Ag, [bottleneck, NId]) : orderQueue(N) & bottleneckThreshold(T) & N > T & .my_name(Ag)
     <-  .print("DETECTED TOO MANY ORDERS IN THE QUEUE!!");
-        addSkFact(detected(bottleneck));
+        addSkFact(detected(bottleneck, Ag));
         .print("BOTTLENECK!!!");
         .
 
@@ -70,14 +70,14 @@
         Cons2 =  Cons; //test: obligation(Ag, Cond2, assemblyWheels(4), D);
         N2 = [Cond2, Cons2];
         Op = modifyNorm;
-        addSkFact(designed(N2, Op));
+        addSkFact(designed(N2, Ag, [Op]));
         .print("DESIGNED NORM: ", n2, " Cond: ", Cond2, " Cons ", Cons2, " Op: ", Op);
         .
 
 @execute_plan
 +!realized(execute, Ag, [NId, [Cond, Cons], modifyNorm]) : .my_name(Ag)
     <-  modifyNorm(NId, Cond, Cons);
-        addSkFact(executed(NId, [[Cond, Cons], modifyNorm]));
+        addSkFact(executed(NId, Ag, [[Cond, Cons], modifyNorm]));
         getNorm(NId, Cond2, Cons2);
         .print("---- NORM ", NId, " EXECUTED ADAPTATION ---- to: ", Cond2, " ", Cons2);
         .
