@@ -1,6 +1,7 @@
 institution_id : sk_inst .
 
 status_functions:
+agents: regulatorDomain .
 states: required(Cap, Args), realized(Cap, Args) .
 
 constitutive_rules:
@@ -16,3 +17,6 @@ constitutive_rules:
 5: realized(design, [NId, N2, Op]) count-as required(execute, [NId, N2, Op]) .
 
 6: sk(executed(NId, [N2, Op])) count-as realized(execute, [NId, N2, Op]) while required(execute, [NId, N2, Op]).
+
+
+7: Ag count-as regulatorDomain while play(Ag, skController, rmgroup) .

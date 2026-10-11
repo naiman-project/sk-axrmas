@@ -51,20 +51,20 @@
 
 // when the orders in the queue are greater than 10, triggers the adaptation...
 @detect_plan
-+!realized(detect, [bottleneck, NId]) : orderQueue(N) & bottleneckThreshold(T) & N > T
++!realized(detect, Ag, [bottleneck, NId]) : orderQueue(N) & bottleneckThreshold(T) & N > T & .my_name(Ag)
     <-  .print("DETECTED TOO MANY ORDERS IN THE QUEUE!!");
         addSkFact(detected(bottleneck));
         .print("BOTTLENECK!!!");
         .
 
-+!realized(detect, [bottleneck, NId])
++!realized(detect, Ag, [bottleneck, NId])
     <-  .print("Detect: no need for regulation adaptation");
         .wait(2000);
-        !realized(detect, [bottleneck, NId]);
+        !realized(detect, Ag, [bottleneck, NId]);
         .
 
 @design_plan
-+!realized(design, [NId, N2, Op])
++!realized(design, Ag, [NId, N2, Op]) : .my_name(Ag)
     <-  getNorm(NId, Cond, Cons);
         Cond2 = order(Id, Ag, true, D);
         Cons2 =  Cons; //test: obligation(Ag, Cond2, assemblyWheels(4), D);
@@ -75,7 +75,7 @@
         .
 
 @execute_plan
-+!realized(execute, [NId, [Cond, Cons], modifyNorm])
++!realized(execute, Ag, [NId, [Cond, Cons], modifyNorm]) : .my_name(Ag)
     <-  modifyNorm(NId, Cond, Cons);
         addSkFact(executed(NId, [[Cond, Cons], modifyNorm]));
         getNorm(NId, Cond2, Cons2);
